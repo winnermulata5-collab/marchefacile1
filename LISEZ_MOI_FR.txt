@@ -1,0 +1,37 @@
+MARCHÉ FACILE — DOSSIER DE PRÉPARATION APK
+==========================================
+
+Ce dossier contient le code source Kivy disponible et les fichiers de
+configuration nécessaires pour lancer une compilation Android avec Buildozer.
+
+FICHIERS
+- main.py : interface et logique de l'application
+- firebase_client.py : communication avec Firebase
+- firebase_config.py : paramètres Firebase
+- buildozer.spec : configuration de compilation Android
+- requirements.txt : dépendances Python
+
+IMPORTANT — FIREBASE
+Dans firebase_config.py, ces deux valeurs sont encore des espaces réservés :
+- API_KEY = "REMPLACER_PAR_API_KEY"
+- STORAGE_BUCKET = "REMPLACER_PAR_STORAGE_BUCKET"
+
+Il faut les remplacer par les valeurs du projet Firebase, puis activer
+Firebase Authentication (e-mail/mot de passe), Firestore et Storage et
+configurer les règles de sécurité. Sans cela, l'application ne pourra pas
+utiliser correctement les comptes, annonces, messages et photos en ligne.
+
+COMPILATION
+La compilation Android avec Buildozer doit être faite dans un environnement
+Linux compatible (par exemple Google Colab). Depuis ce dossier, après avoir
+installé Buildozer et ses dépendances, lancer :
+    buildozer android debug
+
+Le fichier APK de test sera normalement créé dans le dossier bin/.
+La première compilation peut prendre beaucoup de temps et télécharger le
+SDK/NDK Android.
+
+LIMITES
+Ce ZIP est un dossier source préparé pour la compilation, pas un APK déjà
+compilé. Le code disponible a été empaqueté tel quel ; il faut encore tester
+l'application sur Android et terminer la configuration Firebase.
